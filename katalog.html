@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog Produk - Sample Gadget">
+  <title>Katalog Produk - Sample Gadget</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">SAMPLE<span>GADGET</span></span>
+        </a>
+        
+        <form class="search-bar" onsubmit="handleSearch(event)">
+          <input type="text" placeholder="Cari produk..." name="search">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        
+        <div class="header-actions">
+          <a href="#" class="header-action" onclick="toggleAuthModal(true)">
+            <i class="far fa-user"></i>
+          </a>
+          <a href="#" class="header-action" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="katalog.html" class="nav-link">Katalog</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">Kategori <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="kategori-speaker.html" class="dropdown-item">Speaker</a>
+              <a href="kategori-mouse.html" class="dropdown-item">Mouse</a>
+              <a href="kategori-smartband.html" class="dropdown-item">Smart Band</a>
+              <a href="kategori-notebook.html" class="dropdown-item">Notebook</a>
+              <a href="kategori-smartphone.html" class="dropdown-item">Smartphone</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="konfirmasi-pembayaran.html" class="nav-link">Konfirmasi Pembayaran</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><span>Katalog</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Shop Header -->
+  <div class="shop-header">
+    <div class="container">
+      <h1>Katalog Produk</h1>
+    </div>
+  </div>
+
+  <!-- Shop Content -->
+  <section class="section">
+    <div class="container">
+      <div class="shop-layout">
+        <!-- Sidebar -->
+        <aside class="shop-sidebar">
+          <div class="filter-section">
+            <h3 class="filter-title">Kategori</h3>
+            <ul class="filter-list">
+              <li><a href="katalog.html" onclick="filterProducts('all')">Semua Produk <span class="count">(12)</span></a></li>
+              <li><a href="kategori-speaker.html">Speaker <span class="count">(3)</span></a></li>
+              <li><a href="kategori-mouse.html">Mouse <span class="count">(2)</span></a></li>
+              <li><a href="kategori-smartband.html">Smart Band <span class="count">(2)</span></a></li>
+              <li><a href="kategori-notebook.html">Notebook <span class="count">(2)</span></a></li>
+              <li><a href="kategori-smartphone.html">Smartphone <span class="count">(6)</span></a></li>
+            </ul>
+          </div>
+          
+          <div class="filter-section">
+            <h3 class="filter-title">Rentang Harga</h3>
+            <div class="price-range">
+              <input type="text" placeholder="Min" id="priceMin">
+              <span>-</span>
+              <input type="text" placeholder="Max" id="priceMax">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="filterByPrice()">
+              Filter
+            </button>
+          </div>
+        </aside>
+
+        <!-- Products -->
+        <div class="shop-main">
+          <div class="shop-toolbar">
+            <span class="shop-count">Menampilkan 12 produk</span>
+            <div class="shop-sort">
+              <label for="sortProducts">Urutkan:</label>
+              <select id="sortProducts">
+                <option value="default">Default</option>
+                <option value="price-low">Harga: Rendah ke Tinggi</option>
+                <option value="price-high">Harga: Tinggi ke Rendah</option>
+                <option value="name">Nama: A-Z</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="products-grid" id="productsGrid">
+            <!-- Products will be rendered by JavaScript -->
+          </div>
+          
+          <div class="pagination">
+            <a href="#"><i class="fas fa-chevron-left"></i></a>
+            <span class="active">1</span>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#"><i class="fas fa-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid" style="grid-template-columns: 1fr;">
+        <div class="footer-about">
+          <h3>Sample Gadget</h3>
+          <p>Sample Gadget merupakan toko online gadget terlengkap dan terpercaya. Kami menyediakan berbagai macam produk gadget dengan harga terjangkau dan kualitas terbaik.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Sample Gadget. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li>
+        <a href="index.html" class="mobile-nav-item">
+          <i class="fas fa-store"></i>
+          Toko
+        </a>
+      </li>
+      <li>
+        <a href="akun.html" class="mobile-nav-item">
+          <i class="far fa-user"></i>
+          Akun
+        </a>
+      </li>
+      <li>
+        <a href="#" class="mobile-nav-item" onclick="toggleCart()">
+          <i class="fas fa-shopping-cart"></i>
+          Keranjang
+        </a>
+      </li>
+      <li>
+        <a href="https://wa.me/6281234567890" class="mobile-nav-item">
+          <i class="fab fa-whatsapp"></i>
+          Chat
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <span class="cart-close"><i class="fas fa-times"></i></span>
+    </div>
+    <div class="cart-body">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Tidak ada produk di keranjang.</p>
+        <a href="katalog.html" class="btn btn-primary" style="margin-top: 20px;">Kembali ke toko</a>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span>Rp 0</span>
+      </div>
+      <a href="checkout.html" class="cart-checkout">Checkout</a>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay">
+    <div class="modal">
+      <span class="modal-close"><i class="fas fa-times"></i></span>
+      <div class="modal-header">
+        <h3>Masuk / Daftar</h3>
+        <p>Selamat datang di Sample Gadget</p>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Email atau Username *</label>
+            <input type="text" placeholder="Masukkan email atau username" required>
+          </div>
+          <div class="form-group">
+            <label>Kata Sandi *</label>
+            <input type="password" placeholder="Masukkan kata sandi" required>
+          </div>
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="form-check">
+              <input type="checkbox">
+              <span>Ingat saya</span>
+            </label>
+            <a href="#" class="form-link">Lupa kata sandi?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
+        </form>
+        <div class="form-footer">
+          Belum punya akun? <a href="register.html" class="form-link">Daftar sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Widget -->
+  <div class="whatsapp-widget">
+    <div class="whatsapp-popup">
+      <div class="wa-header">
+        <span class="wa-close"><i class="fas fa-times"></i></span>
+        <h4>Sample Gadget</h4>
+        <p>Selamat datang di Toko Kami</p>
+      </div>
+      <div class="wa-body">
+        <div class="wa-message">
+          Selamat datang, ada yang bisa Saya bantu?
+        </div>
+        <a href="https://wa.me/6281234567890" class="wa-start-chat" target="_blank">
+          <i class="fab fa-whatsapp"></i> Mulai Chat
+        </a>
+      </div>
+    </div>
+    <button class="whatsapp-btn" onclick="toggleWhatsApp()">
+      <i class="fab fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+

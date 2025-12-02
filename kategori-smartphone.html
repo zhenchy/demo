@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smartphone - Sample Gadget">
+  <title>Smartphone - Sample Gadget</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">SAMPLE<span>GADGET</span></span>
+        </a>
+        
+        <form class="search-bar" onsubmit="handleSearch(event)">
+          <input type="text" placeholder="Cari produk..." name="search">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        
+        <div class="header-actions">
+          <a href="#" class="header-action" onclick="toggleAuthModal(true)">
+            <i class="far fa-user"></i>
+          </a>
+          <a href="#" class="header-action" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="katalog.html" class="nav-link">Katalog</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">Kategori <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="kategori-speaker.html" class="dropdown-item">Speaker</a>
+              <a href="kategori-mouse.html" class="dropdown-item">Mouse</a>
+              <a href="kategori-smartband.html" class="dropdown-item">Smart Band</a>
+              <a href="kategori-notebook.html" class="dropdown-item">Notebook</a>
+              <a href="kategori-smartphone.html" class="dropdown-item">Smartphone</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="konfirmasi-pembayaran.html" class="nav-link">Konfirmasi Pembayaran</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><span>Smartphone</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Category Header -->
+  <div class="shop-header" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+    <div class="container">
+      <h1><i class="fas fa-mobile-alt"></i> Smartphone</h1>
+      <p style="margin-top: 10px; opacity: 0.9;">Temukan smartphone terbaik dengan harga terjangkau</p>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="section">
+    <div class="container">
+      <div class="shop-toolbar">
+        <span class="shop-count">Menampilkan 6 produk</span>
+        <div class="shop-sort">
+          <label for="sortProducts">Urutkan:</label>
+          <select id="sortProducts">
+            <option value="default">Default</option>
+            <option value="price-low">Harga: Rendah ke Tinggi</option>
+            <option value="price-high">Harga: Tinggi ke Rendah</option>
+            <option value="name">Nama: A-Z</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="products-grid" id="categoryProducts">
+        <!-- Products rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid" style="grid-template-columns: 1fr;">
+        <div class="footer-about">
+          <h3>Sample Gadget</h3>
+          <p>Sample Gadget merupakan toko online gadget terlengkap dan terpercaya.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Sample Gadget. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-item"><i class="fas fa-store"></i> Toko</a></li>
+      <li><a href="akun.html" class="mobile-nav-item"><i class="far fa-user"></i> Akun</a></li>
+      <li><a href="#" class="mobile-nav-item" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> Keranjang</a></li>
+      <li><a href="https://wa.me/6281234567890" class="mobile-nav-item"><i class="fab fa-whatsapp"></i> Chat</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <span class="cart-close"><i class="fas fa-times"></i></span>
+    </div>
+    <div class="cart-body">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Tidak ada produk di keranjang.</p>
+        <a href="katalog.html" class="btn btn-primary" style="margin-top: 20px;">Kembali ke toko</a>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span>Rp 0</span>
+      </div>
+      <a href="checkout.html" class="cart-checkout">Checkout</a>
+    </div>
+  </div>
+
+  <!-- WhatsApp Widget -->
+  <div class="whatsapp-widget">
+    <div class="whatsapp-popup">
+      <div class="wa-header">
+        <span class="wa-close"><i class="fas fa-times"></i></span>
+        <h4>Sample Gadget</h4>
+        <p>Selamat datang di Toko Kami</p>
+      </div>
+      <div class="wa-body">
+        <div class="wa-message">Selamat datang, ada yang bisa Saya bantu?</div>
+        <a href="https://wa.me/6281234567890" class="wa-start-chat" target="_blank"><i class="fab fa-whatsapp"></i> Mulai Chat</a>
+      </div>
+    </div>
+    <button class="whatsapp-btn" onclick="toggleWhatsApp()"><i class="fab fa-whatsapp"></i></button>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const smartphoneProducts = [
+      { id: 7, name: 'Samsung Galaxy S23', category: 'Smartphone', price: 12000000, image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400', badge: 'new' },
+      { id: 13, name: 'iPhone 14 Pro', category: 'Smartphone', price: 18000000, image: 'https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=400', badge: null },
+      { id: 14, name: 'Xiaomi 13 Pro', category: 'Smartphone', price: 8500000, image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400', badge: 'sale' },
+      { id: 15, name: 'OPPO Find X5', category: 'Smartphone', price: 9500000, image: 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400', badge: null },
+      { id: 16, name: 'Vivo X90 Pro', category: 'Smartphone', price: 11000000, image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400', badge: null },
+      { id: 17, name: 'Google Pixel 7', category: 'Smartphone', price: 10500000, image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400', badge: 'new' }
+    ];
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('categoryProducts', smartphoneProducts);
+    });
+  </script>
+</body>
+</html>
+

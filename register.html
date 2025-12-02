@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar - Sample Gadget">
+  <title>Daftar - Sample Gadget</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .register-page {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-light);
+      padding: 40px 20px;
+    }
+    .register-box {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: var(--shadow-md);
+    }
+    .register-box h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    .register-box p {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">SAMPLE<span>GADGET</span></span>
+        </a>
+        <form class="search-bar" onsubmit="handleSearch(event)">
+          <input type="text" placeholder="Cari produk..." name="search">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        <div class="header-actions">
+          <a href="#" class="header-action" onclick="toggleAuthModal(true)"><i class="far fa-user"></i></a>
+          <a href="#" class="header-action" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="katalog.html" class="nav-link">Katalog</a></li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">Kategori <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="kategori-speaker.html" class="dropdown-item">Speaker</a>
+              <a href="kategori-mouse.html" class="dropdown-item">Mouse</a>
+              <a href="kategori-smartband.html" class="dropdown-item">Smart Band</a>
+              <a href="kategori-notebook.html" class="dropdown-item">Notebook</a>
+              <a href="kategori-smartphone.html" class="dropdown-item">Smartphone</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="konfirmasi-pembayaran.html" class="nav-link">Konfirmasi Pembayaran</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section class="register-page">
+    <div class="register-box">
+      <h1>Daftar Akun</h1>
+      <p>Buat akun baru untuk mulai berbelanja</p>
+      
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" name="fullname" required placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>Alamat Email *</label>
+          <input type="email" name="email" required placeholder="Masukkan alamat email">
+        </div>
+        <div class="form-group">
+          <label>Nomor Telepon *</label>
+          <input type="tel" name="phone" required placeholder="Masukkan nomor telepon">
+        </div>
+        <div class="form-group">
+          <label>Kata Sandi *</label>
+          <input type="password" name="password" required placeholder="Buat kata sandi">
+        </div>
+        <div class="form-group">
+          <label>Konfirmasi Kata Sandi *</label>
+          <input type="password" name="confirmPassword" required placeholder="Konfirmasi kata sandi">
+        </div>
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" required>
+            <span>Saya setuju dengan <a href="#" style="color: var(--primary-color);">Syarat & Ketentuan</a></span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Daftar Sekarang</button>
+      </form>
+      
+      <div style="text-align: center; margin-top: 25px; padding-top: 25px; border-top: 1px solid #eee;">
+        <p style="color: var(--text-muted); margin-bottom: 0;">
+          Sudah punya akun? <a href="#" onclick="toggleAuthModal(true)" style="color: var(--primary-color);">Masuk di sini</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid" style="grid-template-columns: 1fr;">
+        <div class="footer-about">
+          <h3>Sample Gadget</h3>
+          <p>Sample Gadget merupakan toko online gadget terlengkap dan terpercaya.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Sample Gadget. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-item"><i class="fas fa-store"></i> Toko</a></li>
+      <li><a href="akun.html" class="mobile-nav-item"><i class="far fa-user"></i> Akun</a></li>
+      <li><a href="#" class="mobile-nav-item" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i> Keranjang</a></li>
+      <li><a href="https://wa.me/6281234567890" class="mobile-nav-item"><i class="fab fa-whatsapp"></i> Chat</a></li>
+    </ul>
+  </nav>
+
+  <div class="cart-overlay"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <span class="cart-close"><i class="fas fa-times"></i></span>
+    </div>
+    <div class="cart-body">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Tidak ada produk di keranjang.</p>
+        <a href="katalog.html" class="btn btn-primary" style="margin-top: 20px;">Kembali ke toko</a>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total:</span><span>Rp 0</span></div>
+      <a href="checkout.html" class="cart-checkout">Checkout</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay">
+    <div class="modal">
+      <span class="modal-close"><i class="fas fa-times"></i></span>
+      <div class="modal-header">
+        <h3>Masuk / Daftar</h3>
+        <p>Selamat datang di Saudagar Gadget</p>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Email atau Username *</label>
+            <input type="text" placeholder="Masukkan email atau username" required>
+          </div>
+          <div class="form-group">
+            <label>Kata Sandi *</label>
+            <input type="password" placeholder="Masukkan kata sandi" required>
+          </div>
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="form-check">
+              <input type="checkbox">
+              <span>Ingat saya</span>
+            </label>
+            <a href="#" class="form-link">Lupa kata sandi?</a>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
+        </form>
+        <div class="form-footer">
+          Belum punya akun? <a href="register.html" class="form-link">Daftar sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="whatsapp-widget">
+    <div class="whatsapp-popup">
+      <div class="wa-header">
+        <span class="wa-close"><i class="fas fa-times"></i></span>
+        <h4>Sample Gadget</h4>
+        <p>Selamat datang di Toko Kami</p>
+      </div>
+      <div class="wa-body">
+        <div class="wa-message">Selamat datang, ada yang bisa Saya bantu?</div>
+        <a href="https://wa.me/6281234567890" class="wa-start-chat" target="_blank"><i class="fab fa-whatsapp"></i> Mulai Chat</a>
+      </div>
+    </div>
+    <button class="whatsapp-btn" onclick="toggleWhatsApp()"><i class="fab fa-whatsapp"></i></button>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const password = document.querySelector('input[name="password"]').value;
+      const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+      
+      if (password !== confirmPassword) {
+        showToast('Kata sandi tidak cocok!', 'error');
+        return;
+      }
+      
+      showToast('Pendaftaran berhasil! Silakan login.', 'success');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akun Saya - Sample Gadget">
+  <title>Akun Saya - Sample Gadget</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo">
+          <span class="logo-text">SAMPLE<span>GADGET</span></span>
+        </a>
+        
+        <form class="search-bar" onsubmit="handleSearch(event)">
+          <input type="text" placeholder="Cari produk..." name="search">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        
+        <div class="header-actions">
+          <a href="#" class="header-action" onclick="toggleAuthModal(true)">
+            <i class="far fa-user"></i>
+          </a>
+          <a href="#" class="header-action" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="katalog.html" class="nav-link">Katalog</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">Kategori <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="kategori-speaker.html" class="dropdown-item">Speaker</a>
+              <a href="kategori-mouse.html" class="dropdown-item">Mouse</a>
+              <a href="kategori-smartband.html" class="dropdown-item">Smart Band</a>
+              <a href="kategori-notebook.html" class="dropdown-item">Notebook</a>
+              <a href="kategori-smartphone.html" class="dropdown-item">Smartphone</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="konfirmasi-pembayaran.html" class="nav-link">Konfirmasi Pembayaran</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+        <li><i class="fas fa-chevron-right"></i></li>
+        <li><span>Akun Saya</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Account Content -->
+  <section class="section">
+    <div class="container">
+      <div class="account-layout">
+        <!-- Sidebar -->
+        <aside class="account-sidebar">
+          <div style="text-align: center; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #eee;">
+            <div style="width: 80px; height: 80px; background: var(--bg-light); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-user" style="font-size: 32px; color: var(--text-muted);"></i>
+            </div>
+            <h3 style="font-size: 16px; margin-bottom: 5px;">Pengguna</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">pengguna@email.com</p>
+          </div>
+          <ul class="account-menu">
+            <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#orders"><i class="fas fa-shopping-bag"></i> Pesanan</a></li>
+            <li><a href="#address"><i class="fas fa-map-marker-alt"></i> Alamat</a></li>
+            <li><a href="#profile"><i class="fas fa-user-edit"></i> Detail Akun</a></li>
+            <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</a></li>
+          </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="account-content">
+          <!-- Dashboard -->
+          <div id="dashboard">
+            <h1>Dashboard</h1>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">
+              Selamat datang di dashboard akun Anda. Dari sini Anda dapat mengelola pesanan, alamat, dan detail akun.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+              <div style="background: var(--bg-light); padding: 25px; border-radius: 12px; text-align: center;">
+                <i class="fas fa-shopping-bag" style="font-size: 32px; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 28px; margin-bottom: 5px;" id="totalOrders">0</h3>
+                <p style="color: var(--text-muted); font-size: 13px;">Total Pesanan</p>
+              </div>
+              <div style="background: var(--bg-light); padding: 25px; border-radius: 12px; text-align: center;">
+                <i class="fas fa-clock" style="font-size: 32px; color: var(--accent-orange); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 28px; margin-bottom: 5px;" id="pendingOrders">0</h3>
+                <p style="color: var(--text-muted); font-size: 13px;">Menunggu Pembayaran</p>
+              </div>
+              <div style="background: var(--bg-light); padding: 25px; border-radius: 12px; text-align: center;">
+                <i class="fas fa-heart" style="font-size: 32px; color: var(--accent-color); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 28px; margin-bottom: 5px;">0</h3>
+                <p style="color: var(--text-muted); font-size: 13px;">Wishlist</p>
+              </div>
+            </div>
+
+            <h2 style="font-size: 18px; margin-bottom: 20px;">Pesanan Terbaru</h2>
+            <div id="recentOrders">
+              <p style="color: var(--text-muted); text-align: center; padding: 40px;">Belum ada pesanan.</p>
+            </div>
+          </div>
+
+          <!-- Orders -->
+          <div id="orders" style="display: none;">
+            <h1>Pesanan Saya</h1>
+            <div class="orders-list" id="ordersList">
+              <!-- Orders will be rendered here -->
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div id="address" style="display: none;">
+            <h1>Alamat Pengiriman</h1>
+            <div style="margin-top: 30px;">
+              <div style="background: var(--bg-light); padding: 25px; border-radius: 12px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                  <h3 style="font-size: 16px;"><i class="fas fa-home"></i> Alamat Utama</h3>
+                  <a href="#" style="color: var(--primary-color);">Edit</a>
+                </div>
+                <p style="color: var(--text-muted);">Belum ada alamat tersimpan.</p>
+              </div>
+              <button class="btn btn-outline" onclick="alert('Fitur tambah alamat akan segera tersedia')">
+                <i class="fas fa-plus"></i> Tambah Alamat Baru
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <div id="profile" style="display: none;">
+            <h1>Detail Akun</h1>
+            <form style="margin-top: 30px; max-width: 500px;">
+              <div class="form-group">
+                <label>Nama Depan *</label>
+                <input type="text" placeholder="Nama depan" value="">
+              </div>
+              <div class="form-group">
+                <label>Nama Belakang *</label>
+                <input type="text" placeholder="Nama belakang" value="">
+              </div>
+              <div class="form-group">
+                <label>Nama Tampilan *</label>
+                <input type="text" placeholder="Nama tampilan" value="">
+              </div>
+              <div class="form-group">
+                <label>Alamat Email *</label>
+                <input type="email" placeholder="Alamat email" value="">
+              </div>
+              
+              <h3 style="margin: 30px 0 20px; font-size: 18px;">Ubah Kata Sandi</h3>
+              <div class="form-group">
+                <label>Kata Sandi Lama</label>
+                <input type="password" placeholder="Kata sandi lama">
+              </div>
+              <div class="form-group">
+                <label>Kata Sandi Baru</label>
+                <input type="password" placeholder="Kata sandi baru">
+              </div>
+              <div class="form-group">
+                <label>Konfirmasi Kata Sandi Baru</label>
+                <input type="password" placeholder="Konfirmasi kata sandi baru">
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid" style="grid-template-columns: 1fr;">
+        <div class="footer-about">
+          <h3>Sample Gadget</h3>
+          <p>Sample Gadget merupakan toko online gadget terlengkap dan terpercaya. Kami menyediakan berbagai macam produk gadget dengan harga terjangkau dan kualitas terbaik.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Sample Gadget. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li>
+        <a href="index.html" class="mobile-nav-item">
+          <i class="fas fa-store"></i>
+          Toko
+        </a>
+      </li>
+      <li>
+        <a href="akun.html" class="mobile-nav-item active">
+          <i class="far fa-user"></i>
+          Akun
+        </a>
+      </li>
+      <li>
+        <a href="#" class="mobile-nav-item" onclick="toggleCart()">
+          <i class="fas fa-shopping-cart"></i>
+          Keranjang
+        </a>
+      </li>
+      <li>
+        <a href="https://wa.me/6281234567890" class="mobile-nav-item">
+          <i class="fab fa-whatsapp"></i>
+          Chat
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <span class="cart-close"><i class="fas fa-times"></i></span>
+    </div>
+    <div class="cart-body">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Tidak ada produk di keranjang.</p>
+        <a href="katalog.html" class="btn btn-primary" style="margin-top: 20px;">Kembali ke toko</a>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span>Rp 0</span>
+      </div>
+      <a href="checkout.html" class="cart-checkout">Checkout</a>
+    </div>
+  </div>
+
+  <!-- WhatsApp Widget -->
+  <div class="whatsapp-widget">
+    <div class="whatsapp-popup">
+      <div class="wa-header">
+        <span class="wa-close"><i class="fas fa-times"></i></span>
+        <h4>Sample Gadget</h4>
+        <p>Selamat datang di Toko Kami</p>
+      </div>
+      <div class="wa-body">
+        <div class="wa-message">
+          Selamat datang, ada yang bisa Saya bantu?
+        </div>
+        <a href="https://wa.me/6281234567890" class="wa-start-chat" target="_blank">
+          <i class="fab fa-whatsapp"></i> Mulai Chat
+        </a>
+      </div>
+    </div>
+    <button class="whatsapp-btn" onclick="toggleWhatsApp()">
+      <i class="fab fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+  <script>
+    // Account navigation
+    document.querySelectorAll('.account-menu a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          
+          // Update active menu
+          document.querySelectorAll('.account-menu a').forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          
+          // Show corresponding section
+          const sections = ['dashboard', 'orders', 'address', 'profile'];
+          sections.forEach(section => {
+            const el = document.getElementById(section);
+            if (el) {
+              el.style.display = href === `#${section}` ? 'block' : 'none';
+            }
+          });
+        }
+      });
+    });
+
+    // Load orders from localStorage
+    document.addEventListener('DOMContentLoaded', () => {
+      const orders = JSON.parse(localStorage.getItem('orders')) || [];
+      const totalOrdersEl = document.getElementById('totalOrders');
+      const pendingOrdersEl = document.getElementById('pendingOrders');
+      const recentOrdersEl = document.getElementById('recentOrders');
+      const ordersListEl = document.getElementById('ordersList');
+      
+      if (totalOrdersEl) totalOrdersEl.textContent = orders.length;
+      if (pendingOrdersEl) pendingOrdersEl.textContent = orders.filter(o => o.status === 'pending').length;
+      
+      if (orders.length > 0) {
+        const ordersHTML = orders.slice(-5).reverse().map(order => `
+          <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <strong>#${order.id}</strong>
+              <span class="status-badge status-${order.status}">${order.status === 'pending' ? 'Menunggu Pembayaran' : order.status}</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 13px;">
+              ${new Date(order.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+            <p style="font-weight: 600; color: var(--accent-color);">${formatPrice(order.total)}</p>
+          </div>
+        `).join('');
+        
+        if (recentOrdersEl) recentOrdersEl.innerHTML = ordersHTML;
+        if (ordersListEl) ordersListEl.innerHTML = ordersHTML || '<p style="color: var(--text-muted); text-align: center; padding: 40px;">Belum ada pesanan.</p>';
+      }
+    });
+
+    function logout() {
+      if (confirm('Apakah Anda yakin ingin keluar?')) {
+        showToast('Anda telah keluar dari akun', 'success');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>
+
